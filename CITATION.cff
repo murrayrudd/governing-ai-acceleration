@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this model and identify the version or commit used. The working paper DOI is pending."
+type: software
+title: "Governing AI acceleration under deep uncertainty"
+authors:
+  - family-names: Rudd
+    given-names: Murray A.
+    orcid: "https://orcid.org/0000-0001-9533-5070"
+version: "0.1.0"
+date-released: 2026-12-15
+repository-code: "https://github.com/murrayrudd/governing-ai-acceleration"
+license: MIT
+keywords:
+  - AI governance
+  - recursive improvement
+  - robust decision making
+  - institutional economics
+  - deep uncertainty
+# Working paper DOI pending. Add the paper under references when a DOI has been assigned.
+# A DOI for the paper is distinct from a software DOI.

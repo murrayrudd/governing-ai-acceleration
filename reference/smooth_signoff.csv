@@ -1,0 +1,17 @@
+sample,family,days,n,single,multiple,multiple_all
+discovery,constant,0,189,189,0,0
+discovery,constant,7,189,189,0,0
+discovery,constant,14,189,189,0,0
+discovery,constant,28,189,189,0,0
+discovery,rising,0,5166,1926,124,124
+discovery,rising,7,5166,2032,20,20
+discovery,rising,14,5166,2062,0,0
+discovery,rising,28,5164,2090,0,0
+validation,constant,0,101,100,1,1
+validation,constant,7,101,101,0,0
+validation,constant,14,101,101,0,0
+validation,constant,28,101,101,0,0
+validation,rising,0,2569,961,66,66
+validation,rising,7,2569,1022,6,6
+validation,rising,14,2569,1032,0,0
+validation,rising,28,2569,1042,0,0

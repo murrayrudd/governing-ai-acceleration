@@ -1,0 +1,5 @@
+sample,family,n,low,target,different
+discovery,constant,16384,16377,16377,0
+discovery,rising,16384,12704,12704,0
+validation,constant,8192,8188,8188,0
+validation,rising,8192,6363,6363,0

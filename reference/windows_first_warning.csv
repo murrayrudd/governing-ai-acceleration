@@ -1,0 +1,5 @@
+sample,family,n,can_finish,missed,unique_paths,days_left,changed,median_gain,median_development,development_ge1,base,accepted,acquired,lost,signoff
+discovery,constant,1072,1021,71,34,116.052189256,71,92.71970646,16.71970646,71,14,71,57,0,0
+discovery,rising,8087,7504,1617,246,62.4533428049,1534,89.009500799,13.009500799,1201,2,430,428,0,0
+validation,constant,545,525,50,20,116.135616952,50,92.9853651081,16.9853651081,50,10,50,40,0,0
+validation,rising,4059,3755,795,121,60.7869702768,750,87.2651919709,11.2651919709,590,0,225,225,0,0

@@ -1,0 +1,3 @@
+family,n,late,feasible,already_closed,still_before_use,remaining_q25,remaining_median,remaining_q75,lead_p25,lead_median,lead_p75,closed_after_implementation,can_wait_one,can_act_once,disconnected,no_day,start_too_soon
+constant,8192,545,525,50,50,111.65477617,116.13561695,126.85624925,14.25206112,14.70333041,14.98921038,63,450,12,9,161,80
+rising,8192,4059,3755,795,795,45.3743076,60.78697028,77.306816275,14.47181949,14.97775437,65.011511285,1045,2392,318,79,1128,32

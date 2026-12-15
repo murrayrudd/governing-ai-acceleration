@@ -1,0 +1,12 @@
+[
+  {
+    "rule_id": 16,
+    "name": "Z+",
+    "max_regret_discovery": 50.054931641
+  },
+  {
+    "rule_id": 5507,
+    "name": "Z+ if L<=270 else B1-60+",
+    "max_regret_discovery": 34.363125585
+  }
+]

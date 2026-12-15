@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+/output/
+/results/
+/figures/
+/model/baseline/design/
+/model/baseline/*/first_use.npz
+/model/baseline/*/primary_results.csv.gz
+/model/baseline/*/fitted.csv
+/model/baseline/*/solver_checks.csv
+# Keep private writing and prepublication bundles out of the model repository.
+*.docx
+*.pdf
+*.zip
+*.tex
+*.odt
+*manuscript*
+*Manuscript*
+*working-paper*
+*Working-Paper*
+Governing-AI-Acceleration-v*.md
+drafts/

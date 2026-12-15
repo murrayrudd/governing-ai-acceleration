@@ -1,0 +1,13 @@
+sample,family,exponent,missed,accepted,continuation,gained,lost
+discovery,constant,0.5,71,71,71,0,0
+discovery,constant,1,71,71,14,57,0
+discovery,constant,2,71,71,0,71,0
+discovery,rising,0.5,1617,626,611,159,144
+discovery,rising,1,1617,430,2,428,0
+discovery,rising,2,1617,201,0,201,0
+validation,constant,0.5,50,50,50,0,0
+validation,constant,1,50,50,10,40,0
+validation,constant,2,50,50,0,50,0
+validation,rising,0.5,795,326,304,90,68
+validation,rising,1,795,225,0,225,0
+validation,rising,2,795,114,0,114,0
