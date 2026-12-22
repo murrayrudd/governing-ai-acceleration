@@ -4,10 +4,10 @@
 
 Murray A. Rudd · V01 · December 21, 2026
 
-Copyright © 2026 Murray A. Rudd. All rights reserved except as stated below.
+Copyright © 2026 Murray A. Rudd. All rights reserved.
 
-You may share the complete, unmodified PDF with attribution to Murray A. Rudd. Please include the paper’s title, version, and date when citing it.
+Reuse, adaptation, or redistribution of this working paper, including the author’s original text, figures, tables, and appendices, requires the author’s permission unless applicable law provides otherwise. Readers are welcome to cite the paper and share a link to it.
 
-This permission covers the paper as a whole. For other reproduction, adaptation, or republication of the author’s original text, figures, tables, or appendices, obtain written permission from the author unless applicable law or a separate permission allows the use. This notice preserves fair dealing, fair use, and other statutory exceptions.
+The [MIT License](../LICENSE.md) applies to the original software and its documentation. It excludes the working paper. Third-party material retains its own terms.
 
-The [MIT License](../LICENSE.md) covers the original software and its documentation. It does not cover this working paper. Third-party material remains subject to its own terms.
+**Correction, December 21, 2026.** An earlier notice incorrectly offered blanket permission to redistribute the complete PDF. The research and findings are unchanged.
