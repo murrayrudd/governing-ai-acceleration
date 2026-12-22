@@ -61,6 +61,8 @@ The historical observations were digitized from Figure 1 of Jones, Hermle, Jones
 
 Rudd, M. A. (2026). *Governing AI acceleration under deep uncertainty: evidence, authority, and the timing of intervention* (Working paper V01, December 21). Futures Insight Research Ltd. [PDF](paper/Rudd-2026-Governing-AI-Acceleration-v01.pdf). SSRN DOI pending.
 
-For replication, identify software version 0.1.1 or the commit used. [Machine-readable citation](CITATION.cff) · [MIT License](LICENSE.md) for the original software and its documentation. Third-party material retains its original terms.
+**Working paper.** Copyright © 2026 Murray A. Rudd. You may share the complete, unmodified PDF with attribution. The paper is excluded from the software license. See [working paper rights](paper/COPYRIGHT.md) for details.
+
+**Software.** The [MIT License](LICENSE.md) covers the original software and its documentation. Third-party material retains its original terms. For replication, identify software version 0.1.1 or the commit used. [Machine-readable citation](CITATION.cff)
 
 Murray A. Rudd · [ORCID](https://orcid.org/0000-0001-9533-5070) · [SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=5958022) · [Google Scholar](https://scholar.google.co.uk/citations?hl=en&user=84qbofEAAAAJ)
