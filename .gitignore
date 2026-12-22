@@ -23,3 +23,5 @@ __pycache__/
 *Working-Paper*
 Governing-AI-Acceleration-v*.md
 drafts/
+# Public working paper only.
+!/paper/Rudd-2026-Governing-AI-Acceleration-v01.pdf

@@ -24,15 +24,15 @@ def charts(src,fig):
     ax.fill_between(x,0,np.maximum(0,np.minimum(l1,l2)),color='.895',lw=0)
     ax.plot(x,l1,color='.28',lw=1.15)
     ax.plot(x,l2,color='.28',lw=1.15,ls='--')
-    ax.text(.2,.115,'Both accept',ha='center',fontsize=10,fontweight='bold')
+    ax.text(.2,.115,'Both met',ha='center',fontsize=10,fontweight='bold')
     for r in ex.itertuples():
         ax.plot([r.B],[r.H],'o',ms=6.6 if r.agreement else 5.5,mec='k',mfc='k' if r.agreement else 'white',mew=1.2)
         dx,dy=(8,2) if r.name in ['Z','Z+','C'] else (0,18)
         if r.name=='C+':dx,dy=-7,-13
         ax.annotate(r.name,(r.B,r.H),textcoords='offset points',xytext=(dx,dy),ha=('left' if dx>0 else 'center'),fontsize=9.6,fontweight='bold' if r.agreement else 'normal')
-    ax.text(.306,.708,'Actor 1 limit',ha='left',fontsize=9.5)
-    ax.text(.770,.105,'Actor 2 limit',ha='center',fontsize=9.5)
-    ax.set(xlim=(-.015,1.04),ylim=(0,.81),xlabel='Forgone benefits, including displaced services',ylabel='Residual harm',yticks=np.arange(0,1,.2),xticks=np.arange(0,1.01,.2))
+    ax.text(.306,.708,'Filter 1 limit',ha='left',fontsize=9.5)
+    ax.text(.770,.105,'Filter 2 limit',ha='center',fontsize=9.5)
+    ax.set(xlim=(-.015,1.04),ylim=(0,.81),xlabel='Services forgone, including displaced services',ylabel='Residual harm',yticks=np.arange(0,1,.2),xticks=np.arange(0,1.01,.2))
     save(f,'overlap',fig)
     tbl=pd.read_csv(src/'price_curve.csv')
     colors=['.03','.30','.10','.33','.05']
@@ -48,7 +48,7 @@ def charts(src,fig):
         ax.set_title(('A   Constant' if not j else 'B   Rising')+' elasticity',loc='left',fontsize=10.8,fontweight='bold',pad=6)
         ax.set(xticks=[0,.25,.50,.75,1.0],xlim=(0,1.01),yticks=np.arange(0,101,20),ylim=(0,104))
         if not j:ax.set_ylabel('Joint coverage (%)')
-    f.text(.54,.15,'Benefits forgone per 100 days of delay',ha='center',fontsize=10)
+    f.text(.54,.15,'Services forgone per 100 days of delay',ha='center',fontsize=10)
     f.legend(*axs[0].get_legend_handles_labels(),ncol=5,loc='lower center',columnspacing=1.2,bbox_to_anchor=(.53,-.007),fontsize=9.5)
     save(f,'coverage',fig)
 def extra(src,fig):
@@ -63,11 +63,11 @@ def extra(src,fig):
     def arrow(x,y,a,b):
         ax.add_patch(FancyArrowPatch((x,y),(a,b),lw=1.1,mutation_scale=11,arrowstyle='-|>',color='.12',shrinkA=1,shrinkB=1))
     box(.03,3.39,3.39,.80,'Technological development','Research inputs and access to earlier\nmodels affect the date of completion.','.95')
-    box(3.68,3.39,3.39,.80,'Institutional arrangements','Evidence, authority, and staffing affect\nwhen the laboratory can respond.','.95')
+    box(3.68,3.39,3.39,.80,'Institutional arrangements','Rules govern when the regulator can act\nand how it funds the review.','.95')
     box(.03,2.24,7.04,.85,'Review and use of the qualifying model','For each arrangement, follow the same initial conditions and reports to the\ndates of first eligible use, completed assessment, and corrective action.')
-    box(.03,1.09,3.39,.85,'Services forgone','When would an application reach users?\nWhat other uses of staff are displaced?')
+    box(.03,1.09,3.39,.85,'Services forgone','When would an application reach users?\nWhat services does funding displace?')
     box(3.68,1.09,3.39,.85,'Residual harm','Which findings can the laboratory act on?\nHow much harm would it avert?')
-    box(.03,.035,7.04,.76,'Evaluation by each actor','Apply each actor’s assumptions and values to the same history. Retain the\narrangements meeting both standards and compare coverage across futures.','.93')
+    box(.03,.035,7.04,.76,'Evaluation under two value filters','Apply both value filters to the same history. Identify the\narrangements meeting both standards and compare coverage across futures.','.93')
     for x in [1.73,5.37]:
         for y in [3.39,2.24,1.09]:arrow(x,y,x,y-.30)
     save(f,'framework',fig)
@@ -87,7 +87,7 @@ def extra(src,fig):
         ax.annotate(f'{lab}\nDay {xx}',(xx,3.57),xytext=(-10 if xx==85 else 6,6),textcoords='offset points',ha='center',va='bottom',fontsize=9.4)
     ax.set(yticks=range(3,-1,-1),yticklabels=labs,xlim=(-1,122),xticks=np.arange(0,121,20),ylim=(-.5,3.6),xlabel='Effective date of the 90-day wait (days after opening)')
     ax.tick_params(axis='y',length=0,pad=8);ax.spines['left'].set_visible(False)
-    ax.set_yticklabels(['Model delay ≥ 1 day','Postponed use','Review complete','Both actors accept'])
+    ax.set_yticklabels(['Model delay ≥ 1 day','Postponed use','Review complete','Joint acceptance'])
     save(f,'windows',fig)
     g=get('windows_dated_examples').query("kind=='partial' and selection=='split' and day>=194 and day<=211")
     s=get('windows_staging').query("sample=='validation' and family=='rising' and gamma>=.8")
@@ -98,7 +98,7 @@ def extra(src,fig):
     assert (L1>=L2).all()
     f,axs=plt.subplots(1,2,figsize=(7.1,3.30));f.subplots_adjust(left=.105,right=.98,bottom=.20,top=.85,wspace=.43)
     a,b=axs
-    a.set_title('A   Loss to actor 1',loc='left',fontweight='bold',fontsize=10.6)
+    a.set_title('A   Loss under filter 1',loc='left',fontweight='bold',fontsize=10.6)
     a.axhline(.35,color='.2',lw=.85,ls='--')
     for l,r in [(198.5,200.5),(204.5,211.5)]:a.axvspan(l,r,color='.89',ec='none')
     a.plot(g.day,L1,'k-',lw=1)
@@ -116,8 +116,8 @@ def extra(src,fig):
     u=get('joint_feasibility').query("part=='validation' and family=='rising' and conflict").merge(d[['path','context','U_Z']])
     f,ax=plt.subplots(figsize=(7.10,3.67));f.subplots_adjust(left=.118,right=.975,bottom=.32,top=.975)
     z=np.array([u.U_Z.min()-6,u.U_Z.max()+6])
-    ax.plot(z,z+160,'k-',lw=1.35,label='Ordinary staffing')
-    ax.plot(z,1.25*(z+120),'k--',lw=1.35,label='Additional staff')
+    ax.plot(z,z+160,'k-',lw=1.35,label='Ordinary funding')
+    ax.plot(z,1.25*(z+120),'k--',lw=1.35,label='Supplemental funding')
     for use in [False,True]:
         v=u.loc[u.any_staff==use]
         ax.scatter(v.U_Z,v.duration,facecolors='.1' if use else 'white',edgecolors='.12' if use else '.50',
@@ -138,7 +138,7 @@ def extra(src,fig):
     a.set(xticks=[7,30,60,90],ylim=(33,70),ylabel='Completed reviews (%)',xlabel='Days between meetings')
     b.set_title('B   Timing of implementation',loc='left',fontweight='bold',fontsize=10.1)
     b.plot(v.floor,v.complete,'ko-',lw=1.3,ms=4,label='Review complete')
-    b.plot(v.floor,v.joint,'ks--',lw=1.15,ms=4,mfc='white',label='Both actors accept')
+    b.plot(v.floor,v.joint,'ks--',lw=1.15,ms=4,mfc='white',label='Joint acceptance')
     b.set(xticks=[0,30,60,90,120,150,180],ylim=(15,72),ylabel='Cases (%)',xlabel='Earliest effective day')
     for a in axs:a.grid(axis='y',color='.90')
     b.legend(loc='upper center',bbox_to_anchor=(.5,-.235),fontsize=8.3,ncol=2,columnspacing=.8,handlelength=1.6,handletextpad=.5)

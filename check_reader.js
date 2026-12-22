@@ -23,7 +23,7 @@ assert(cnt===256)
 console.log('Checked all 256 combinations, 8192 entries, five presets.')
 for(const k of [0,1]){
  nodes.casepick.value=k;nodes.casepick.onchange();let days=[];
- for(let i=0;i<=Number(nodes.day.max);i++){nodes.day.value=String(i);nodes.day.oninput();if(nodes.datesummary.textContent.includes('Both actors accept.'))days.push(i)}
+ for(let i=0;i<=Number(nodes.day.max);i++){nodes.day.value=String(i);nodes.day.oninput();if(nodes.datesummary.textContent.includes('Both filters are satisfied.'))days.push(i)}
  assert(days.length===(k?39:42));assert(days[0]===(k?199:75));assert(days[2]===(k?205:77))
 }
 nodes.signed.value='1';nodes.cost.value='20';nodes.cost.oninput();assert(nodes.costsummary.textContent.includes('+9.51'));

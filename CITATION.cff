@@ -1,20 +1,33 @@
 cff-version: 1.2.0
-message: "Please cite this model and identify the version or commit used. The working paper DOI is pending."
+message: "Please cite the working paper and identify the software version or commit used for replication."
 type: software
-title: "Governing AI acceleration under deep uncertainty"
+title: "Governing AI acceleration under deep uncertainty: evidence, authority, and the timing of intervention"
 authors:
   - family-names: Rudd
     given-names: Murray A.
     orcid: "https://orcid.org/0000-0001-9533-5070"
-version: "0.1.0"
-date-released: 2026-12-15
+version: "0.1.1"
+date-released: 2026-12-21
 repository-code: "https://github.com/murrayrudd/governing-ai-acceleration"
 license: MIT
 keywords:
   - AI governance
-  - recursive improvement
-  - robust decision making
   - institutional economics
+  - recursive self-improvement
+  - robust decision making
+  - research access
   - deep uncertainty
-# Working paper DOI pending. Add the paper under references when a DOI has been assigned.
-# A DOI for the paper is distinct from a software DOI.
+preferred-citation:
+  type: report
+  title: "Governing AI acceleration under deep uncertainty: evidence, authority, and the timing of intervention"
+  authors:
+    - family-names: Rudd
+      given-names: Murray A.
+      orcid: "https://orcid.org/0000-0001-9533-5070"
+  institution:
+    name: Futures Insight Research Ltd.
+  year: 2026
+  month: 12
+  version: "V01"
+  url: "https://github.com/murrayrudd/governing-ai-acceleration/blob/main/paper/Rudd-2026-Governing-AI-Acceleration-v01.pdf"
+# Add the SSRN DOI to the preferred citation when assigned.

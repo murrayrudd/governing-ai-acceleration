@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Governing AI Acceleration · Model explorer</title>
+<title>Governing AI acceleration under deep uncertainty: evidence, authority, and the timing of intervention · Model explorer</title>
 <style>
 :root{--ink:#142a34;--deep:#084d48;--sea:#087264;--gray:#4e6470;--hair:#cfdbdc;--light:#e7f2ef;--paper:#fafbf8}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
@@ -39,8 +39,8 @@ input[type=range]{accent-color:var(--sea);width:100%;cursor:pointer}
 </style>
 <main>
 <header><div>AI governance &nbsp; / &nbsp; Model explorer &nbsp; / &nbsp; Murray A. Rudd</div>
-<h1>When do both actors accept the same rule?</h1>
-<p>Compare 32 arrangements in the check sample. Each result covers 8,192 simulated cases under one technology family. Change one assumption at a time to see which conclusions depend on it.</p></header>
+<h1>Governing AI acceleration under deep uncertainty: evidence, authority, and the timing of intervention</h1>
+<p>The regulator sets the waiting period for internal research use and provides review funding. Independent assessors report findings. Laboratory staff correct deficiencies. Compare 32 arrangements in the check sample. Each result covers 8,192 simulated cases under one technology family. Change one assumption at a time to see which conclusions depend on it.</p></header>
 
 <article>
 <h2>Timing a 90-day restriction</h2>
@@ -52,9 +52,9 @@ input[type=range]{accent-color:var(--sea);width:100%;cursor:pointer}
 <p id="clock" class="note"></p>
 </article>
 <details><summary>When does advance authorization improve joint acceptance?</summary>
-<p>The same 4,059 cases with initially late assessments enter every comparison. Each value is the officer’s joint acceptance rate less the board’s in percentage points. Both apply a 90-day wait.</p>
+<p>The same 4,059 cases with initially late assessments enter every comparison. Each value is joint coverage under delegation minus coverage under the board in percentage points. Both apply a 90-day wait.</p>
 <label>Corrective authority<select id="signed"><option value="1" selected>Corrections as work proceeds</option><option value="0">Final signoff</option></select></label>
-<label id="money" for="cost">Benefits forgone per 100 days</label><input type="range" min="0" max="200" value="50" step="1" id="cost">
+<label id="money" for="cost">Services forgone per 100 days</label><input type="range" min="0" max="200" value="50" step="1" id="cost">
 <p id="costsummary" aria-live="polite"></p>
 </details>
 <details open><summary>How much of the internal wait reaches users?</summary>
@@ -68,27 +68,27 @@ input[type=range]{accent-color:var(--sea);width:100%;cursor:pointer}
 </details>
 <h2>Comparison across the full check sample</h2>
 <p>Each control below applies to the 32 arrangements. The illustrations above have separate controls.</p>
-<nav aria-label="Examples"><button class="primary" id="reference">Reference case</button><button id="low">Low cost of delay</button><button id="high">High cost of delay</button><button id="actor">Actor 1 changes target</button><button id="hard">Final signoff required</button></nav>
+<nav aria-label="Examples"><button class="primary" id="reference">Reference case</button><button id="low">Low cost of delay</button><button id="high">High cost of delay</button><button id="actor">Change filter 1 target</button><button id="hard">Final signoff required</button></nav>
 <section class="box" aria-label="Model settings">
 <label>Compute elasticity<select id="family"><option value="1">Rising</option><option value="0">Constant</option></select></label>
-<label>Benefit lost per 100 days<select id="price"><option value="0">0.10 units</option><option value="1" selected>0.25 units</option><option value="2">0.50 units</option><option value="3">1.00 unit</option></select></label>
+<label>Services forgone per 100 days<select id="price"><option value="0">0.10 units</option><option value="1" selected>0.25 units</option><option value="2">0.50 units</option><option value="3">1.00 unit</option></select></label>
 <label>Exposure before correction<select id="exposure"><option value="1">1.00 unit</option><option value="0">0.25 units</option></select></label>
 <label>When corrections take effect<select id="stage"><option value="1">As work progresses</option><option value="0">At final signoff</option></select></label>
-<label>Harm weights for actors 1 and 2<select id="weight"><option value="0">0.25 and 0.75</option><option value="1">0.15 and 0.85</option></select></label>
-<label>Who accepts the current service target<select id="target"><option value="earliest">Neither actor</option><option value="actor1_C">Actor 1 only</option><option value="actor2_C">Actor 2 only</option><option value="both_C">Both actors</option></select></label>
+<label>Harm weights for filters 1 and 2<select id="weight"><option value="0">0.25 and 0.75</option><option value="1">0.15 and 0.85</option></select></label>
+<label>Filters using the current service target<select id="target"><option value="earliest">Neither filter</option><option value="actor1_C">Filter 1 only</option><option value="actor2_C">Filter 2 only</option><option value="both_C">Both filters</option></select></label>
 </section>
 <section aria-live="polite"><div id="numbers"></div><p id="intro"></p></section>
-<p class="note">Joint coverage is the share of cases in which both actors accept the arrangement. Completion is the share in which the review finishes before or at first eligible use. A plus sign adds 25% review capacity at a cost of 0.10 units.</p>
+<p class="note">Joint acceptance means that both value filters meet their loss ceilings in the same history. Joint coverage averages the probability of joint acceptance over report histories within each case and then across cases. Completion is the share in which the review finishes before or at first eligible use. A plus sign denotes supplemental funding that adds 25% review capacity at a cost of 0.10 units.</p>
 <details><summary>Rule codes and assumptions</summary>
 <p><b>Z</b> lifts the internal wait at opening. <b>C</b> retains 14 days. <b>I60</b> and <b>I90</b> extend the wait at opening for subsequent models. The remaining rules start at 14 days and extend to the length after the dash if a change binds in time.</p>
-<p><b>B1, B2</b> require the latest one or two validated positives at a board meeting. <b>S1, S2</b> give an officer standing instructions to act on one or two validated positives. <b>J</b> accepts the first B1 or S2 approval. <b>F1</b> preserves the first positive for the board despite intervening reports.</p>
-<p>Both actors tolerate loss up to 0.35. The remaining weight applies to forgone benefits. The initial aspiration is the earliest service attainable in this experiment. A current target counts only the positive shortfall relative to continuing with 14 days and ordinary staffing. Changing an aspiration leaves dates, corrective actions and resource costs intact.</p>
+<p><b>B1, B2</b> require the latest one or two validated positives at a board meeting. <b>S1, S2</b> give the regulator’s officer standing instructions to act on one or two validated positives. <b>J</b> accepts the first B1 or S2 approval. <b>F1</b> preserves the first positive for the board despite intervening reports.</p>
+<p>Each value filter allows a loss of up to 0.35. The weight remaining after accounting for residual harm applies to services forgone. The initial aspiration is the earliest service attainable in this experiment. A current target counts only the positive shortfall relative to continuing with 14 days and ordinary funding. Changing an aspiration leaves dates, corrective actions and resource costs intact.</p>
 <p>Remedy effectiveness is 80%. All of a delay in eligibility carries over to service. Reviewers have protected access. The workload rule lifts the wait for workloads of at most 270 days and follows B1-60 otherwise, with extra capacity in both branches. It was chosen before checking these results. The separate best-in-setting calculation compares all 7,968 instructions within the chosen setting.</p></details>
 <h2>Coverage and completion</h2>
 <p class="note">The green bar shows joint coverage. The dark tick marks completion. The final column gives the coverage shortfall in percentage points relative to the best of 7,968 instructions in this setting.</p>
-<table aria-label="Institutional rules ranked by shared acceptance"><thead><tr><th>Package</th><th>0 to 100%</th><th>Both accept</th><th>Complete</th><th>Shortfall</th></tr></thead><tbody id="rows"></tbody></table>
+<table aria-label="Institutional rules ranked by joint coverage"><thead><tr><th>Package</th><th>0 to 100%</th><th>Joint coverage</th><th>Complete</th><th>Shortfall</th></tr></thead><tbody id="rows"></tbody></table>
 <noscript>Please open the file with JavaScript enabled to explore the results. The same figures are available in the accompanying CSV tables.</noscript>
-<footer>Model 0.1.0 · 2026-12-15 · The reader uses stored simulation results. These shares do not estimate stakeholder support or real-world probabilities.</footer>
+<footer>Software 0.1.1 · 2026-12-21 · The reader uses stored simulation results. These shares do not estimate stakeholder support or real-world probabilities.</footer>
 </main>
 <script>
 "use strict";
@@ -123,7 +123,7 @@ function dateplot(reset){
  if(reset){$('day').max=String(series.length-1);$('day').value=k?'202':'109'}
  const i=Number($('day').value),r=series[i],step=515/series.length;
  let svg='';
- for(const [j,title] of ['Review complete','Both actors accept'].entries()){
+ for(const [j,title] of ['Review complete','Joint acceptance'].entries()){
   let y=j*40+10;
   svg+='<text x="2" y="'+(y+17)+'" font-size="16" fill="#253d42">'+title+'</text><rect x="180" y="'+y+'" width="515" height="23" fill="#e3e8ea"/>';
   let start=-1;
@@ -139,8 +139,8 @@ function dateplot(reset){
  let px=180+(i+.5)*step;
  $('strip').innerHTML=svg+'<path d="M'+px+' 3 v78" stroke="#ae480e" stroke-width="3"/><text x="180" y="103" font-size="15">Day 0</text><text x="694" text-anchor="end" y="103" font-size="15">Day '+(series.length-1)+'</text>';
  $('dated').textContent='Day '+i+' after the assessment opens';
- $('datesummary').textContent='First eligible use on day '+r[1].toFixed(2)+' of a '+r[2]+'-day review. '+(r[3]?'The review finishes in time. ':'The review remains incomplete. ')+(r[4]?'Both actors accept.':'At least one actor declines.');
- $('clock').textContent=k?'Both accept on days 199–200 and 205–241. Five percent of corrective work requires signoff.':'The first warning is validated on day 85. The officer’s decision takes effect on day 109. Corrections can proceed throughout the review.';
+ $('datesummary').textContent='First eligible use on day '+r[1].toFixed(2)+' of a '+r[2]+'-day review. '+(r[3]?'The review finishes in time. ':'The review remains incomplete. ')+(r[4]?'Both filters are satisfied.':'At least one loss ceiling is exceeded.');
+ $('clock').textContent=k?'Both filters are met on days 199–200 and 205–241. Five percent of corrective work requires signoff.':'The first warning is validated on day 85. The officer’s decision takes effect on day 109. Corrections can proceed throughout the review.';
 }
 function costs(){
  const i=Number($('cost').value),x=data.costs[Number($('signed').value)][i];
@@ -158,7 +158,7 @@ function passThrough(){
  const f=n=>Math.abs(n)<.005?'0.00':(n>0?'+':'−')+Math.abs(n).toFixed(2);
  const msg=j=>'One report, '+f(c[4]-c[j])+' points. Two reports, '+f(c[5]-c[j+1])+' points.';
  $('votegap').textContent=msg(0);$('filegap').textContent=msg(2);
- $('carrysummary').textContent='Joint acceptance under the same filing with one report required was '+c[2].toFixed(2)+'% for the board and '+c[4].toFixed(2)+'% for the officer. With two reports the rates were '+c[3].toFixed(2)+'% and '+c[5].toFixed(2)+'%.';
+ $('carrysummary').textContent='Joint coverage under the same filing with one report required was '+c[2].toFixed(2)+'% for the board and '+c[4].toFixed(2)+'% for the officer. With two reports the rates were '+c[3].toFixed(2)+'% and '+c[5].toFixed(2)+'%.';
 }
 $('carry').oninput=passThrough;
 $('carry').value='20';passThrough();

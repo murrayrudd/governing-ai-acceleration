@@ -18,41 +18,42 @@ def check(y,values):
     num+=len(y)
 d=read('dates').set_index(['stat','family'])
 w=read('windows_first_warning').set_index('family')
-for row,f in zip(tab[3],['days_continuation','days_lift','days_saved','n','can_finish','missed','days_left','changed','development_ge1'],strict=True):
+for row,f in zip(tab[4],['days_continuation','days_lift','days_saved','n','can_finish','missed','days_left','changed','development_ge1'],strict=True):
     check(row[1:],[d.loc[(f,fam),'median'] if f in ['days_continuation','days_lift','days_saved'] else w.loc[fam,f] for fam in ('constant','rising')])
 s=read('summary').query("subset=='all'").set_index(['test','family','rule'])
-for r in tab[4]:
+for r in tab[5]:
     row=s.loc['reference']
     fields=['complete','joint']
     check(r[1:],100*np.array([*row.loc[('constant',r[0]),fields],*row.loc[('rising',r[0]),fields+['complete_reject','incomplete_accept']]]))
 f=read('feasibility_totals',False).query("family=='rising' and subset=='refused'").set_index('sample')
-for r,t in zip(tab[5],['neither','only_finish','only_joint','separate','w90_both','n'],strict=True):
+for r,t in zip(tab[6],['neither','only_finish','only_joint','separate','w90_both','n'],strict=True):
     check(r[1:],[f.loc[sam,t] for sam in ['discovery','validation']])
 a=read('authority').query("block==0 and family=='rising' and subset=='late' and floor==0").set_index('rule')
-for r in tab[6]:
+for r in tab[7]:
     code=r[0]
     check(r[1:],a.loc[code,['complete','actor1','actor2','joint','gain','lost']])
 f=read('windows_failures').query("family=='rising'").set_index(['objective','rule'])
-for r in tab[7]:
+for r in tab[8]:
     z=f.loc['finish' if r[0]=='Completion' else 'reference',r[1]]
     check(r[2:],z[['empty','recognition','early','late_or_none','attained']].values*100/z.n)
 f=read('authority_interim').query("rule=='C+' and family=='rising'").set_index(['nu','rho','k'])
-for r in tab[8]:
+for r in tab[9]:
     check(r[1:],[f.loc[(float(r[0][:-1])/100,rho,k),'coverage'] for rho in [.8,1.] for k in [0,.05,.10]])
-for r,t in zip(tab[9],['reference','final','completion_only','impaired','lag14','cost20','wider','no_worse','final_no_worse'],strict=True):
+for r,t in zip(tab[10],['reference','final','completion_only','impaired','lag14','cost20','wider','no_worse','final_no_worse'],strict=True):
     check(r[1:],[100*s.loc[(t,'rising',code),'joint'] for code in ['C','C+','Z+','I60','S2-90']])
 f=read('beliefs').query("gamma==1 and family=='rising'").set_index(['alpha1','alpha2'])
-for r in tab[10]:
+for r in tab[11]:
     row=f.loc[float(r[0]),float(r[1])]
     check(r[2:6]+[r[6].split('(')[1].rstrip(')')],row[['I60','C','C+','Z+','max']])
     assert row.winners==r[-1].split()[0]
 f=read('mixtures',False).query("block==0").set_index(['strategy','sample'])
-for r,t in zip(tab[11],['single','same_mix','blind_lp','workload'],strict=True):
+for r,t in zip(tab[12],['single','same_mix','blind_lp','workload'],strict=True):
     check(r[1:],[f.loc[(t,part),col] for col in ['worst_regret','worst_coverage'] for part in ['discovery','validation']])
 f=read('menu_aspirations').set_index(['menu','aspiration'])
-for r,t in zip(tab[12],['report','plus_immediate','lift','staff','full'],strict=True):
+for r,t in zip(tab[13],['report','plus_immediate','lift','staff','full'],strict=True):
     check(r[1:],[f.loc[(t,'both_C'),'instructions']]+[f.loc[(t,x),'under_50'] for x in ['earliest','actor1_C','actor2_C','both_C']]+[f.loc[(t,'both_C'),'minimum_best']])
-print('Verified',num,'numerical benchmarks.')
+assert num==327
+print('Verified',num,'numerical benchmarks in Tables 4–13.')
 # Timing and authority checks.
 j=read('joint_feasibility').query("part=='validation' and family=='rising' and conflict")
 a=read('windows_dates_by_case').merge(j[['path','context']])
@@ -97,3 +98,27 @@ for fraction,expect in [(0,[2.34,6.81,2.17,6.24]),(1,[-6.82,-4.39,-5.90,-3.92])]
  assert np.allclose(contrast(a.complete),[15.17,15.28,12.91,13.56],atol=.005)
 assert np.allclose(contrast(v.query('chi==1 and slack==60').set_index('rule').joint)[:2],[-3.59,.47],atol=.005)
 print('Verified matched paths, signoff, sequencing, signal accuracy, filings and service transmission.')
+
+
+# Table D.1. Officer minus board, in percentage points, for one and two reports.
+# The response grid varies the timing of repairs and transmission to services.
+response=read('response').query("family=='rising' and block==0 and slack==0")
+for power,share,loss,board,expected in [
+    (1,1,.10,'B',[9.51,10.54]),
+    (1,1,.25,'B',[-6.82,-4.39]),
+    (1,0,.25,'B',[2.34,6.81]),
+    (1,.5,.25,'B',[-3.97,.17]),
+    (1,0,.25,'F',[2.17,6.24]),
+    (1,1,.25,'F',[-5.90,-3.92]),
+    (.5,1,.10,'B',[4.27,4.34]),
+    (.5,1,.25,'B',[-12.61,-11.43]),
+    (2,1,.10,'B',[12.33,13.21]),
+    (2,1,.25,'B',[-3.64,-1.14]),
+]:
+    rates=response.query('exponent==@power and chi==@share and alpha==@loss').set_index('rule').joint
+    gaps=[rates['S'+j]-rates[board+j] for j in '12']
+    np.testing.assert_allclose(gaps,expected,atol=.005001,rtol=0)
+# The final-signoff comparison comes from the separate authority curve.
+signoff=read('authority_curve').query("family=='rising' and block==0 and gamma==0 and alpha==0.25")
+np.testing.assert_allclose(signoff[['gap1','gap2']].values,[[-.14,2.25]],atol=.005001,rtol=0)
+print('Verified all 22 joint coverage contrasts in Table D.1.')

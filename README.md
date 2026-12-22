@@ -1,20 +1,24 @@
-# Governing AI acceleration under deep uncertainty
+# Governing AI acceleration under deep uncertainty: evidence, authority, and the timing of intervention
 
-**Murray A. Rudd · Futures Insight Research Ltd. · Model 0.1.0 · 2026-12-15**
+**Murray A. Rudd · Futures Insight Research Ltd.**
 
-How long can a laboratory wait for evidence and still act on what it learns? A restriction on researchers’ access to a new AI model can give reviewers more time to correct deficiencies. It can also delay the development of a useful application. The model compares 32 arrangements for governing research access and identifies when two actors who value those consequences differently would both accept an arrangement.
+[Read the working paper (PDF, V01, December 21, 2026)](paper/Rudd-2026-Governing-AI-Acceleration-v01.pdf) · [Explore the results](#explore-the-results) · [Reproduce the model](#reproduce-the-model)
 
-**Working paper DOI** — pending. This repository contains the model and replication materials. The working paper is under development.
+How long can a regulator wait for evidence of an advance in AI and still influence its consequences? Delaying a laboratory’s use of a new model to develop its successors can give staff time to correct deficiencies in safeguards. The delay can also postpone research of considerable value to others.
+
+The paper combines the Institutional Analysis and Development framework with robust decision making to compare 32 institutional arrangements. The regulator sets the conditions for internal research access and funds assessment. Independent assessors allocate review resources and report findings. Laboratory staff develop successor models and correct deficiencies. The waiting period applies to internal research. Its effect on the timing of services that depend on external research is a separate assumption.
+
+In one comparison, delegating authority to the regulator’s officer increased timely review completion by 15.17 percentage points. Whether delegation improved joint coverage depended on how much of the internal wait delayed delivery of services. With one positive report required and a loss of 0.25 units per 100 days of delay, joint coverage rose by 2.34 percentage points when none of the final wait carried over to delivery and fell by 6.82 points when all of it did (Table D.1). These are illustrative simulations.
 
 ## Explore the results
 
 Download [explore.html](https://raw.githubusercontent.com/murrayrudd/governing-ai-acceleration/main/explore.html) and open the saved file in a browser. It works offline. The [source file](explore.html) contains all the data for its controls.
 
-- Move the effective date of a restriction in the 248-day assessment. Compare the last day on which the reviewers could finish in time with the first day on which both actors would accept the consequences.
+- Move the effective date of a restriction in the 248-day assessment. Compare the last day on which the reviewers could finish in time with the first day on which both value filters would meet their loss ceilings.
 - Switch to the 345-day assessment and compare days 200, 201, and 205. The timing of final approval can leave a gap between two intervals of acceptable dates.
-- In the comparison of 32 arrangements, switch between low and high costs of delay. With the reference settings for other controls, immediate research access with extra reviewers meets both actors’ requirements in the same proportion of cases. Its position changes as the alternatives become more costly.
+- In the comparison of 32 arrangements, switch between low and high costs of delay. With the reference settings for other controls, immediate internal access with supplemental review funding meets both loss ceilings in the same proportion of cases. Its position changes as the alternatives become more costly.
 
-The explorer displays precomputed results. The full analysis evaluates 7,968 instructions across 64 combinations of assumptions. Joint coverage measures how often both actors’ loss limits are met in the same simulated history. It cannot establish public support, realized welfare, or the probability of a particular technological future.
+The explorer displays precomputed results. The full analysis evaluates 7,968 instructions across 64 combinations of assumptions. Joint acceptance means that losses under both value filters stay within their respective ceilings in the same simulated history. Joint coverage averages the probability of that outcome across cases. It cannot establish public support, realized welfare, or the probability of a particular technological future.
 
 ## Reproduce the model
 
@@ -27,9 +31,9 @@ python -B reproduce.py output
 
 Choose a new output directory for each run. The program rebuilds both technology families from the 18 observations, reconstructs the assessment contexts, selects rules on discovery, and evaluates them on the check sample. It uses four worker processes by default. Use `--workers 1` on a smaller machine. The calculations require no network connection after installation.
 
-The run writes 59 data files and the selection record in `output/results/`, nine illustrations in PNG and PDF in `output/figures/`, and an offline explorer in `output/explore.html`. The output folder is excluded from version control.
+The run writes 59 data files and the selection record in `output/results/`, nine model illustrations in PNG and PDF in `output/figures/`, and an offline explorer in `output/explore.html`. The output folder is excluded from version control.
 
-The run checks the selected instructions, timing calculations, paired comparisons, 327 numerical benchmarks, and 12 reference tables. It also compares the 59 data files against [reference hashes](reference/output_hashes.sha256). Numerical libraries and compression can produce different file bytes on different platforms. Add `--strict` to require byte agreement. The selection record includes hashes of local source files and is checked separately. Keep assertions enabled.
+The run checks the selected instructions, timing calculations, paired comparisons, 327 numerical benchmarks from Tables 4–13, all 22 contrasts in Table D.1, and 12 reference tables. It also compares the 59 data files against [reference hashes](reference/output_hashes.sha256). Numerical libraries and compression can produce different file bytes on different platforms. Add `--strict` to require byte agreement. The selection record includes hashes of local source files and is checked separately. Keep assertions enabled.
 
 To repeat the numerical tests on an existing run and optionally test the explorer with Node.js, run
 
@@ -44,8 +48,10 @@ node check_reader.js output
 | --- | --- | --- |
 | How is technological progress represented? | [Trajectory fitting](model/baseline/technology.py) and [research access](model/release.py) | [Index observations](model/baseline/engine/frontier.csv) and [matched paths](reference/paired_technology.csv) |
 | When does an opportunity expire? | [Effective dates](model/windows.py) and [attainability](model/alternatives.py) | [Joint feasibility](reference/feasibility_totals.csv) and [signal accuracy](reference/signal_accuracy.csv) |
-| Which changes meet both actors’ requirements? | [Joint evaluation](model/linked.py) and [causal assumptions](model/response.py) | [Alternative beliefs](reference/beliefs.csv) and [identical classifications](reference/same_cases.csv) |
+| Which changes meet both loss ceilings? | [Joint evaluation](model/linked.py) and [causal assumptions](model/response.py) | [Alternative beliefs](reference/beliefs.csv) and [identical classifications](reference/same_cases.csv) |
 | What changes when the board has more options? | [Service targets](model/targets.py) and [selection](model/select_rules.py) | [Policy menu](reference/menu_aspirations.csv), [selection](reference/decisions.json), and [mixtures](reference/mixtures.csv) |
+
+The code retains the original variable names. `actor1` and `actor2` refer to the two evaluations in Equation 8. They do not assign responsibility for assessing laboratory risk to external researchers. Staffing variables represent review capacity under ordinary or supplemental funding. The original design record uses the earlier terminology.
 
 The [experimental design](model/PROTOCOL.md) describes the assumptions, decision rules, and scope of inference. The 32,768 discovery cases and 16,384 check cases share technological paths within each sample. The two groups of cases were used previously for timing research. The extensions are exploratory.
 
@@ -53,8 +59,8 @@ The historical observations were digitized from Figure 1 of Jones, Hermle, Jones
 
 ## Citation and rights
 
-Rudd, M. A. (2026). *Governing AI acceleration under deep uncertainty* (version 0.1.0) [Computer software]. Futures Insight Research Ltd. Please identify the commit used in any replication.
+Rudd, M. A. (2026). *Governing AI acceleration under deep uncertainty: evidence, authority, and the timing of intervention* (Working paper V01, December 21). Futures Insight Research Ltd. [PDF](paper/Rudd-2026-Governing-AI-Acceleration-v01.pdf). SSRN DOI pending.
 
-[Machine-readable citation](CITATION.cff) · [MIT License](LICENSE.md) for the original software and its documentation. Third-party material retains its original terms.
+For replication, identify software version 0.1.1 or the commit used. [Machine-readable citation](CITATION.cff) · [MIT License](LICENSE.md) for the original software and its documentation. Third-party material retains its original terms.
 
 Murray A. Rudd · [ORCID](https://orcid.org/0000-0001-9533-5070) · [SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=5958022) · [Google Scholar](https://scholar.google.co.uk/citations?hl=en&user=84qbofEAAAAJ)
