@@ -2,7 +2,7 @@
 
 **Murray A. Rudd · Futures Insight Research Ltd.**
 
-[Read the working paper (PDF, V01, December 21, 2026)](paper/Rudd-2026-Governing-AI-Acceleration-v01.pdf) · [Explore the results](#explore-the-results) · [Reproduce the model](#reproduce-the-model)
+[View on SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7853118) · [Read the working paper (PDF, V01, December 21, 2026)](paper/Rudd-2026-Governing-AI-Acceleration-v01.pdf) · [Explore the results](#explore-the-results) · [Reproduce the model](#reproduce-the-model)
 
 How long can a regulator wait for evidence of an advance in AI and still influence its consequences? Delaying a laboratory’s use of a new model to develop its successors can give staff time to correct deficiencies in safeguards. The delay can also postpone research of considerable value to others.
 
@@ -59,7 +59,7 @@ The historical observations were digitized from Figure 1 of Jones, Hermle, Jones
 
 ## Citation and rights
 
-Rudd, M. A. (2026). *Governing AI acceleration under deep uncertainty: evidence, authority, and the timing of intervention* (Working paper V01, December 21). Futures Insight Research Ltd. [PDF](paper/Rudd-2026-Governing-AI-Acceleration-v01.pdf). SSRN DOI pending.
+Rudd, M. A. (2026). *Governing AI acceleration under deep uncertainty: evidence, authority, and the timing of intervention* (Working paper V01, December 21). Futures Insight Research Ltd. [PDF](paper/Rudd-2026-Governing-AI-Acceleration-v01.pdf). [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7853118).
 
 **Working paper.** Copyright © 2026 Murray A. Rudd. No reuse or adaptation without permission except as permitted by law. The MIT License excludes the paper. See [working paper rights and correction](paper/COPYRIGHT.md).
 
